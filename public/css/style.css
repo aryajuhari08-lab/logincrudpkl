@@ -1,0 +1,545 @@
+/* ====== WARNA: netral (hitam, putih, abu-abu), tanpa gradien ====== */
+:root {
+    --aksen: #18181b;        /* warna utama (tombol, tulisan penting) */
+    --aksen-gelap: #3f3f46;  /* warna tombol saat disentuh mouse */
+    --teks: #18181b;         /* warna tulisan utama */
+    --teks-abu: #71717a;     /* warna tulisan pendukung */
+    --garis: #e4e4e7;        /* warna garis pinggir */
+    --latar: #fafafa;        /* warna latar halaman */
+    --merah: #dc2626;
+}
+
+/* Hilangkan jarak bawaan browser */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Latar abu-abu sangat muda, kartu form diletakkan di tengah layar */
+body {
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--teks);
+    background: var(--latar);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ====== KARTU PUTIH TEMPAT FORM LOGIN ====== */
+.kotak {
+    width: 100%;
+    max-width: 400px;
+    background: #fff;
+    border: 1px solid var(--garis);
+    border-radius: 10px;
+    padding: 36px;
+}
+
+.kotak h2 {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    margin-bottom: 6px;
+}
+
+.sub {
+    color: var(--teks-abu);
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+/* ====== FORM ====== */
+.grup {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+input {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    border: 1px solid var(--garis);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--teks);
+}
+
+input::placeholder {
+    color: #a1a1aa;
+}
+
+/* Saat kolom diklik: garis jadi hitam + ada cincin abu-abu muda */
+input:focus {
+    outline: none;
+    border-color: var(--aksen);
+    box-shadow: 0 0 0 3px #e4e4e7;
+}
+
+/* Kolom yang dikunci (tidak bisa diubah) */
+input[readonly] {
+    background: var(--latar);
+    color: var(--teks-abu);
+}
+
+/* Baris "Ingat saya" dan "Lupa password?" */
+.baris {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    font-size: 13px;
+}
+
+.baris label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 400;
+    margin: 0;
+}
+
+.baris input[type=checkbox] {
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    accent-color: var(--aksen);
+}
+
+a {
+    color: var(--teks);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Tombol utama (lebar penuh, dipakai di form login) */
+button {
+    width: 100%;
+    padding: 11px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    color: #fff;
+    background: var(--aksen);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--aksen-gelap);
+}
+
+/* Teks kecil di bawah form */
+.bawah {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 13px;
+    color: var(--teks-abu);
+}
+
+/* Pesan sukses (hijau), gagal (merah muda), dan error kolom (merah) */
+.sukses {
+    background: #f0fdf4;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.gagal {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.error {
+    color: var(--merah);
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+/* ====== DASHBOARD: kartu profil ====== */
+.profil {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid var(--garis);
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.avatar {
+    width: 44px;
+    height: 44px;
+    background: var(--aksen);
+    color: #fff;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.profil b {
+    display: block;
+    font-size: 15px;
+}
+
+.profil span {
+    color: var(--teks-abu);
+    font-size: 13px;
+}
+
+/* ====== KOLOM PASSWORD + IKON MATA ====== */
+
+/* Pembungkus: dibuat "relative" supaya ikon bisa ditaruh di dalam kolom */
+.password-box {
+    position: relative;
+}
+
+/* Beri ruang di kanan supaya tulisan tidak tertutup ikon */
+.password-box input {
+    padding-right: 44px;
+}
+
+/* Tombol ikon: dibuat polos & kecil (menimpa gaya tombol biasa) */
+.password-box .mata {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background: none;
+    color: var(--teks-abu);
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+}
+
+.password-box .mata:hover {
+    background: #f4f4f5;
+    color: var(--teks);
+}
+
+.mata svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Awalnya hanya ikon mata terbuka yang tampil */
+.mata .ikon-tutup {
+    display: none;
+}
+
+/* Saat password terlihat (kelas "terlihat" aktif): tukar ikonnya */
+.mata.terlihat .ikon-buka {
+    display: none;
+}
+
+.mata.terlihat .ikon-tutup {
+    display: block;
+}
+
+/* ====== LAYOUT HALAMAN SETELAH LOGIN ====== */
+
+/* Halaman dalam tidak di tengah layar seperti halaman login */
+body.app {
+    display: block;
+    padding: 0;
+    min-height: 100vh;
+}
+
+/* ---- Menu di atas ---- */
+.navbar {
+    background: #fff;
+    border-bottom: 1px solid var(--garis);
+    padding: 0 24px;
+}
+
+.navbar-isi {
+    max-width: 960px;
+    margin: 0 auto;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar-kiri {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.merek {
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.menu {
+    height: 100%;
+    display: flex;
+    gap: 24px;
+}
+
+/* Menu: garis bawah transparan, berubah hitam saat menu itu sedang dibuka */
+.menu a {
+    display: block;
+    height: 100%;
+    line-height: 58px;
+    color: var(--teks-abu);
+    font-size: 14px;
+    font-weight: 500;
+    border-bottom: 2px solid transparent;
+}
+
+.menu a:hover {
+    color: var(--teks);
+    text-decoration: none;
+}
+
+.menu a.aktif {
+    color: var(--teks);
+    border-bottom-color: var(--aksen);
+}
+
+.navbar-kanan {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 13px;
+    color: var(--teks-abu);
+}
+
+/* ---- Area isi ---- */
+.konten {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 32px 24px;
+}
+
+.kartu {
+    background: #fff;
+    border: 1px solid var(--garis);
+    border-radius: 10px;
+    padding: 28px;
+}
+
+.kartu h2 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    margin-bottom: 6px;
+}
+
+/* Kartu khusus form (lebih sempit & di tengah) */
+.kartu-form {
+    max-width: 440px;
+    margin: 0 auto;
+}
+
+/* Baris judul + tombol "Tambah" */
+.judul-halaman {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.judul-halaman h2 {
+    margin: 0;
+}
+
+/* ====== TOMBOL KECIL (beda dengan tombol form yang lebar penuh) ====== */
+.btn {
+    display: inline-block;
+    width: auto;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn:hover {
+    text-decoration: none;
+}
+
+.btn-kecil {
+    padding: 5px 12px;
+    font-size: 12px;
+}
+
+.btn-biru {
+    background: var(--aksen);
+    color: #fff;
+}
+
+.btn-biru:hover {
+    background: var(--aksen-gelap);
+}
+
+.btn-abu {
+    background: #fff;
+    color: var(--teks);
+    border-color: var(--garis);
+}
+
+.btn-abu:hover {
+    background: var(--latar);
+}
+
+.btn-merah {
+    background: #fff;
+    color: var(--merah);
+    border-color: #fecaca;
+}
+
+.btn-merah:hover {
+    background: #fef2f2;
+}
+
+/* Tombol Batal + Simpan di bawah form */
+.aksi-form {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+/* ====== TABEL ====== */
+.tabel-bungkus {
+    overflow-x: auto; /* kalau layar sempit, tabel bisa digeser */
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+/* Judul kolom: huruf kapital kecil dan abu-abu */
+th {
+    text-align: left;
+    color: var(--teks-abu);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 10px;
+    border-bottom: 1px solid var(--garis);
+}
+
+td {
+    padding: 14px 10px;
+    border-bottom: 1px solid var(--garis);
+}
+
+/* Baris menyala tipis saat disentuh mouse */
+tbody tr:hover {
+    background: var(--latar);
+}
+
+.kolom-aksi {
+    display: flex;
+    gap: 8px;
+}
+
+.kolom-aksi form {
+    margin: 0;
+}
+
+.teks-abu {
+    color: var(--teks-abu);
+    font-size: 13px;
+}
+
+/* ====== LABEL PERAN (Admin / User) ====== */
+.badge {
+    display: inline-block;
+    padding: 2px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 20px;
+    background: #f4f4f5;
+    color: var(--teks-abu);
+}
+
+/* Admin: putih dengan garis tepi hitam */
+.badge-admin {
+    background: #fff;
+    color: var(--teks);
+    border: 1px solid var(--aksen);
+}
+
+/* Admin utama: hitam penuh */
+.badge-utama {
+    background: var(--aksen);
+    color: #fff;
+}
+
+/* Kotak centang "Jadikan admin" */
+.centang {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 400;
+}
+
+.centang input {
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    margin: 0;
+    accent-color: var(--aksen);
+}
+
+/* ====== PINDAH HALAMAN (Sebelumnya / Berikutnya) ====== */
+.nav-halaman {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--teks-abu);
+}
+
+.nav-halaman .nonaktif {
+    color: #d4d4d8;
+}
+
+/* Layar HP: nama user di menu disembunyikan supaya muat */
+@media (max-width: 600px) {
+    .nama-user {
+        display: none;
+    }
+}
