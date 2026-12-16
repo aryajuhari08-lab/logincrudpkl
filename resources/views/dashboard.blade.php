@@ -18,7 +18,6 @@
 
         @if (Auth::user()->isAdmin())
             <p style="margin-bottom: 20px;">Total user terdaftar: <b>{{ $jumlahUser }}</b></p>
-
             <a href="{{ route('users.index') }}" class="btn btn-biru">Kelola Data User</a>
         @endif
     </div>
