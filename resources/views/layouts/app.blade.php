@@ -15,10 +15,9 @@
                 <span class="merek">CRUD</span>
 
                 <div class="menu">
-                    {{-- routeIs(...) dipakai untuk menandai menu yang sedang dibuka --}}
                     <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'aktif' : '' }}">Dashboard</a>
 
-                    {{-- Menu Data User hanya muncul untuk admin --}}
+                    {{-- menu data user kalau admin --}}
                     @if (Auth::user()->isAdmin())
                         <a href="{{ route('users.index') }}" class="{{ request()->routeIs('users.*') ? 'aktif' : '' }}">Data User</a>
                     @endif

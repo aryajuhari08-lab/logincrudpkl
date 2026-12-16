@@ -8,9 +8,8 @@
         <div class="sukses">{{ session('success') }}</div>
     @endif
 
-    {{-- Form login, datanya dikirim ke route 'login' --}}
+    {{-- login --}}
     <form action="{{ route('login') }}" method="POST">
-        {{-- @csrf wajib ada di setiap form POST (pengaman bawaan Laravel) --}}
         @csrf
 
         <div class="grup">

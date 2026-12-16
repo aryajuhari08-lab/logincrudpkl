@@ -12,7 +12,7 @@
     <h2>Buat akun baru</h2>
     <p class="sub">Isi data di bawah untuk mulai memakai aplikasi.</p>
 
-    {{-- Form daftar, datanya dikirim ke route 'register' --}}
+    {{-- daftar --}}
     <form action="{{ route('register') }}" method="POST">
         @csrf
 

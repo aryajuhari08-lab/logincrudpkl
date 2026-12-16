@@ -4,7 +4,7 @@
     <h2>Lupa password?</h2>
     <p class="sub">Masukkan email terdaftar dan password baru kamu.</p>
 
-    {{-- Form untuk membuat password baru --}}
+    {{-- pw --}}
     <form action="{{ route('password.request') }}" method="POST">
         @csrf
 
