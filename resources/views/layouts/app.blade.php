@@ -25,7 +25,7 @@
             </div>
 
             <div class="navbar-kanan">
-                {{-- Auth::user() = data user yang sedang login --}}
+                {{-- user yang sedang login --}}
                 <span class="nama-user">{{ Auth::user()->name }}</span>
 
                 <form action="{{ route('logout') }}" method="POST">
